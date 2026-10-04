@@ -6,19 +6,17 @@ use Illuminate\Http\Request;
 
 class MahasiswaController extends Controller
 {
-    public function index()
+    public function index() 
     {
         $mahasiswa = [
             'nama' => 'Marcella Audiya Putri',
             'nim' => '251011701043',
             'prodi' => 'Sistem Informasi',
             'kampus' => 'Universitas Pamulang',
-            'email' => 'marcellaaudiya28@gmail.com',
+            'email' => 'cellaunpam@gmail.com',
             'status' => 'Aktif',
-            'foto' => 'images/cella.png'
         ];
 
-        return view('mahasiswa', compact('mahasiswa'));
+        return view('page.profile', compact('mahasiswa'));
     }
 }
-

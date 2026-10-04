@@ -19,7 +19,9 @@
         <div class="card mx-auto justify-content-center" style="max-width: 600px;">
             <div class="card-header">
                 <center>
-                    <img src="{{ asset($mahasiswa['foto']) }}" alt="Foto {{ $mahasiswa['nama'] }}" style="width:120px; height: 120px; object-fit: cover;">
+                     <img src="/images/cella.jpeg"
+                     alt="Foto Marcella"
+                     style="width:120px; height:120px; object-fit:cover;">
                 </center>
                 <h3 class="card-title text-center">{{ $mahasiswa['nama'] }}</h3>
             </div>
