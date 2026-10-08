@@ -1,19 +1,35 @@
 <nav class="navbar navbar-dark bg-primary">
-    <div class="container">
-        <a class="navbar-brand" href="#">Prodi SI</a>
+    <div class="container d-flex align-items-center">
 
-        <ul class="navbar-nav ms-auto flex-row">
+        <a class="navbar-brand" href="{{ url('/') }}">
+            Prodi SI
+        </a>
+
+        <ul class="navbar-nav ms-auto d-flex flex-row">
             <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/') }}">Home</a>
+                <a href="{{ url('/') }}" class="nav-link px-3 text-white">
+                    Home
+                </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/profile') }}">Profile</a>
+                <a href="{{ url('/profile') }}" class="nav-link px-3 text-white">
+                    Profile
+                </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link px-3" href="{{ url('/about') }}">About</a>
+                <a href="{{ url('/project') }}" class="nav-link px-3 text-white">
+                    Project
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{{ url('/about') }}" class="nav-link px-3 text-white">
+                    About
+                </a>
             </li>
         </ul>
+
     </div>
 </nav>

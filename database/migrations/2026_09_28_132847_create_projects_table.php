@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('projects', function (Blueprint $table) {
+            Schema::create('projects', function (Blueprint $table) {
             $table->id();
             $table->string('title')->nullable();
-            $table->string('description')->nullable();
+            $table->text('description')->nullable();
             $table->string('teknologi')->nullable();
             $table->string('image')->nullable();
-            $table->string('status')->defalut(selesai);
+            $table->string('status')->default('Selesai');
             $table->timestamps();
         });
     }
