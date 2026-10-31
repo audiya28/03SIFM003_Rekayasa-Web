@@ -29,6 +29,12 @@
                     About
                 </a>
             </li>
+
+            <li class="nav-item">
+                <a href="{{ url('/admin') }}" class="nav-link px-3 text-white">
+                    Admin
+                </a>
+            </li>
         </ul>
 
     </div>
