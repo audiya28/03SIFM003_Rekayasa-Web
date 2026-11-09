@@ -98,6 +98,7 @@
             <span class="text-muted fw-semibold">
                 Halo, Administrator
             </span>
+             <span class="text-muted fw-semibold">Halo, {{ Auth::user()->name }}</span>
         </div>
 
         @yield('content')
