@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class AdminProjectController extends Controller
@@ -86,4 +87,19 @@ class AdminProjectController extends Controller
         return redirect()->route('admin.projects.index')
             ->with('success', 'Data project berhasil dihapus');
     }
+
+
+public function exportPdf()
+{
+    $projects = Project::all();
+
+    $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'))
+        ->setPaper('a4', 'landscape')
+        ->setOptions([
+            'chroot' => public_path(),
+            'isRemoteEnabled' => true,
+        ]);
+
+    return $pdf->download('projects.pdf');
+}
 }
