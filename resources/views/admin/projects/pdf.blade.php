@@ -67,12 +67,12 @@
             <tr>
                 <td>{{ $index + 1 }}</td>
                 <td>
-    @if($project->image && file_exists(public_path('images/' . $project->image)))
-        <img src="{{ public_path('images/' . $project->image) }}"
+            @if($project->image && file_exists(public_path('images/' . $project->image)))
+            <img src="{{ public_path('images/' . $project->image) }}"
             width="80" height="50" alt="">
-    @else
-        -
-    @endif
+            @else
+              -
+            @endif
 </td>
                 <td>{{ $project->title }}</td>
                 <td>{{ $project->description }}</td>
