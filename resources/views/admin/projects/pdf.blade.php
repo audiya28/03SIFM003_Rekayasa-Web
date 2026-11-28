@@ -47,6 +47,7 @@
             height: auto;
         }
     </style>
+</head>
 
 <body>
     <h2>Laporan Data Project</h2>
@@ -82,3 +83,6 @@
             @endforeach
         </tbody>
     </table>
+</body>
+
+</html>

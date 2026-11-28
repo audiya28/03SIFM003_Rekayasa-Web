@@ -11,7 +11,7 @@
         @foreach ($projects as $project)
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm border-0">
-                    <img src="{{ asset('images/' . $project->image) }}" class="card-img-top" alt="{{ $project->title }}" 
+                    <img src="{{ asset('images/' . $project->image) }}" class="card-img-top" alt="{{ $project->title }}"
                         style="height: 200px; object-fit: cover;">
                     <div class="card-body">
                         <span class="badge {{ $project->status == 'Selesai' ? 'bg-success' : 'bg-warning' }} text-dark">
@@ -29,6 +29,8 @@
         @endforeach
     </div>
 
-    
+    <div class="mt-4 d-flex justify-content-center">
+        {{ $projects->links() }}
+    </div>
 </div>
 @endsection

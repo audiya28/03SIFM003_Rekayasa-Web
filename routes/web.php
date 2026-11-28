@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama
@@ -35,8 +36,10 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         return view('admin.home');
     })->name('home');
 
-Route::get('projects/pdf', [AdminProjectController::class, 'exportPdf'])->name('projects.pdf');
+    Route::get('projects/pdf', [AdminProjectController::class, 'exportPdf'])->name('projects.pdf');
 
     Route::resource('projects', AdminProjectController::class);
+
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
 
 });

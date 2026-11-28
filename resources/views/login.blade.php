@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Login</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="{{ asset('toastr/toastr.min.css') }}">
      <style>
     body {
         background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
@@ -15,7 +16,7 @@
 </head>
 
 <body class="bg-light">
-    
+
     <div class="container d-flex justify-content-center align-items-center" style="min-height: 85vh;">
         <div class="card shadow p-4" style="width: 400px;">
             <h2 class="text-center text-primary mb-4">Login Admin</h2>
@@ -39,6 +40,11 @@
             <a href="{{ url('/') }}" class="btn btn-link w-100 mt-2">&larr; Kembali ke Home</a>
         </div>
     </div>
+
+    {{-- Toastr (butuh jQuery) --}}
+    <script src="{{ asset('DataTables/DataTables/jquery-3.6.1.js') }}"></script>
+    <script src="{{ asset('toastr/toastr.min.js') }}"></script>
+    @include('partials.toastr')
 </body>
 
 </html>

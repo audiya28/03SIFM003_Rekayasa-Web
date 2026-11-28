@@ -4,16 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-token" content="{{ session('api_token') }}">
 
     <title>@yield('title', 'Admin Dashboard')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
     <link rel="stylesheet" href="{{ asset('DataTables/DataTables/datatables.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('toastr/toastr.min.css') }}">
+
+    <script>
+        const API_TOKEN = @json(session('api_token'));
+    </script>
 
     <style>
         body {
@@ -84,6 +86,12 @@
                     Project
                 </a>
             </li>
+
+            <li class="nav-item">
+                <a class="nav-link text-white" href="{{ route('admin.users.index') }}">
+                    Users
+                </a>
+            </li>
         </ul>
     </div>
 
@@ -94,18 +102,17 @@
 
             <h3 class="fw-bold mb-0">Dashboard</h3>
 
-            <span class="text-muted fw-semibold">
-                Halo, Administrator
-            </span>
-             <span class="text-muted fw-semibold">Halo, {{ Auth::user()->name }}</span>
+            <span class="text-muted fw-semibold">Halo, {{ Auth::user()->name }}</span>
         </div>
 
         @yield('content')
 
     </div>
 
-    <script src="{{ asset('DataTables/jquery-3.6.1.js') }}"></script>
-    <script src="{{ asset('DataTables/datatables.min.js') }}"></script>
+    <script src="{{ asset('DataTables/DataTables/jquery-3.6.1.js') }}"></script>
+    <script src="{{ asset('DataTables/DataTables/datatables.min.js') }}"></script>
+    <script src="{{ asset('toastr/toastr.min.js') }}"></script>
+    @include('partials.toastr')
 
     @stack('scripts')
 

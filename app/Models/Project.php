@@ -8,10 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class Project extends Model
 {
     //
-    use Hasfactory;
+    use HasFactory;
 
-    protected $table ='projects';
-
+    protected $table = 'projects';
 
     protected $fillable = [
         'title',

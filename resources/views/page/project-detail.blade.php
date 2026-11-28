@@ -3,7 +3,7 @@
 @section('title', 'Detail Project - ' . $project->title)
 
 @section('content')
-<div class="container-mt5">
+<div class="container mt-5">
     <div class="mb-3">
         <a href="{{ route('project.index') }}" class="btn btn-outline-secondary btn-sm">
             &larr; Kembali ke Daftar Project
@@ -37,7 +37,7 @@
 
                     <div class="mb-4">
                         <h6 class="fw-bold text-muted mb-1">Deskripsi Lengkap Project:</h6>
-                        <p class="card-text text-secondary style=" line-height: 1.7;">
+                        <p class="card-text text-secondary" style="line-height: 1.7;">
                             {{ $project->description }}
                         </p>
                     </div>

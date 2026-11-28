@@ -12,12 +12,12 @@ class AdminProjectController extends Controller
     {
         $projects = Project::latest()->get();
 
-       return view('admin.projects.index', compact('projects'));
+        return view('admin.projects.index', compact('projects'));
     }
 
     public function create()
     {
-        return view('admin.project.create');
+        return view('admin.projects.create');
     }
 
     public function store(Request $request)
@@ -45,11 +45,17 @@ class AdminProjectController extends Controller
             ->with('success', 'Data project berhasil ditambahkan');
     }
 
+    public function show(string $id)
+    {
+        // halaman detail tidak dipakai di admin, kembali ke daftar project
+        return redirect()->route('admin.projects.index');
+    }
+
     public function edit(string $id)
     {
-    $project = Project::findOrFail($id);
+        $project = Project::findOrFail($id);
 
-    return view('admin.projects.edit', compact('project'));
+        return view('admin.projects.edit', compact('project'));
     }
 
     public function update(Request $request, string $id)
@@ -88,18 +94,17 @@ class AdminProjectController extends Controller
             ->with('success', 'Data project berhasil dihapus');
     }
 
+    public function exportPdf()
+    {
+        $projects = Project::all();
 
-public function exportPdf()
-{
-    $projects = Project::all();
+        $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'))
+            ->setPaper('a4', 'landscape')
+            ->setOptions([
+                'chroot' => public_path(),
+                'isRemoteEnabled' => true,
+            ]);
 
-    $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'))
-        ->setPaper('a4', 'landscape')
-        ->setOptions([
-            'chroot' => public_path(),
-            'isRemoteEnabled' => true,
-        ]);
-
-    return $pdf->download('projects.pdf');
-}
+        return $pdf->stream('projects.pdf');
+    }
 }
